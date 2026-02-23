@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Cưới</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(to bottom, #fffaf5, #ffe6f0);
+    text-align: center;
+    color: #333;
+}
+
+.hero {
+    padding: 120px 20px;
+    background: url('https://images.unsplash.com/photo-1520857014576-2c4f4c972b57') center/cover no-repeat;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin: 0;
+}
+
+.date {
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.section {
+    padding: 60px 20px;
+}
+
+.card {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.countdown {
+    font-size: 24px;
+    margin-top: 20px;
+    color: #c2185b;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Minh Anh & Quốc Bảo</h1>
+    <div class="date">20 • 04 • 2026</div>
+</div>
+
+<div class="section">
+    <div class="card">
+        <h2>Trân Trọng Báo Tin Vui</h2>
+        <p>Sau hành trình yêu thương, chúng tôi quyết định về chung một nhà.</p>
+        <p><strong>Thời gian:</strong> 10:30 - 20/04/2026</p>
+        <p><strong>Địa điểm:</strong> Riverside Palace - Quận 4 - TP.HCM</p>
+
+        <div class="countdown" id="countdown"></div>
+    </div>
+</div>
+
+<script>
+var weddingDate = new Date("April 20, 2026 10:30:00").getTime();
+
+var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = weddingDate - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("countdown").innerHTML =
+        days + " ngày " + hours + " giờ " + minutes + " phút";
+
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "Hôm nay là ngày cưới 🎉";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
